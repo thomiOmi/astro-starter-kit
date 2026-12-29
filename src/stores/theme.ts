@@ -43,13 +43,20 @@ export function getTheme(): Theme {
  * @fires document#themechange
  */
 export function applyTheme(theme: Theme = getTheme()): void {
+  const root = document.documentElement
   const dark
     = theme === 'dark'
       || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
 
-  document.documentElement.classList.toggle('dark', dark)
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+  // Disable transitions while the theme changes to avoid flicker.
+  root.setAttribute('data-theme-switching', '')
+  root.classList.toggle('dark', dark)
+  root.style.colorScheme = dark ? 'dark' : 'light'
   document.dispatchEvent(new CustomEvent<Theme>('themechange', { detail: theme }))
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => root.removeAttribute('data-theme-switching'))
+  })
 }
 
 /**

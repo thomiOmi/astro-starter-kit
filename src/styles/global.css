@@ -8,3 +8,12 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+/* Disable transitions and animations while the theme changes. */
+html[data-theme-switching],
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+  animation: none !important;
+}

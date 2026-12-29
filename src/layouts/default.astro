@@ -6,18 +6,26 @@ import ThemeScript from '@/components/ui/theme/ThemeScript.astro'
 import '@/styles/global.css'
 
 interface Props {
+  /** Page title */
   title?: string
+  /** Page description for meta tag */
   description?: string
+  /** Extra classes for the <html> element */
+  htmlClass?: string
+  /** Extra classes for the <body> element */
+  bodyClass?: string
 }
 
 const {
   title = 'Astro Starter Kit',
   description = 'Multi-framework Astro starter kit with React, Vue, Svelte, Solid, Ark UI and Tailwind CSS.',
+  htmlClass,
+  bodyClass,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="smooth-scroll">
+<html lang="en" class:list={['smooth-scroll', htmlClass]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,7 +40,7 @@ const {
 
     <ThemeScript />
   </head>
-  <body>
+  <body class:list={[bodyClass]}>
     <div id="top"></div>
     <SkipLink />
 
