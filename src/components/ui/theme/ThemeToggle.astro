@@ -1,0 +1,35 @@
+---
+/**
+ * Icon button that switches between light and dark.
+ *
+ * @component
+ * @example
+ * <ThemeToggle class="ml-2" />
+ */
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  /** Extra classes for the button. */
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class:list={[
+    'p-2 rounded-lg cursor-pointer transition-colors duration-200 bg-surface text-foreground hover:bg-surface-hover',
+    className,
+  ]}
+>
+  <Icon name="lucide:sun" class="block dark:hidden w-5 h-5" />
+  <Icon name="lucide:moon" class="hidden dark:block w-5 h-5" />
+  <span class="sr-only dark:hidden">Switch to dark mode</span>
+  <span class="sr-only hidden dark:inline">Switch to light mode</span>
+</button>
+
+<script>
+  import './theme-ui'
+</script>

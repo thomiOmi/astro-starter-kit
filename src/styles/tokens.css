@@ -1,0 +1,202 @@
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-slate-900);
+  --surface: var(--color-slate-50);
+  --surface-hover: var(--color-slate-100);
+  --surface-active: var(--color-slate-200);
+  --overlay: var(--color-white);
+  --scrim: --alpha(var(--color-slate-950) / 50%);
+  --muted-foreground: var(--color-slate-600);
+  --border: var(--color-slate-200);
+  --input: var(--color-slate-500);
+  --ring: var(--color-indigo-600);
+
+  --primary: var(--color-indigo-600);
+  --primary-hover: var(--color-indigo-700);
+  --primary-active: var(--color-indigo-800);
+  --primary-foreground: var(--color-white);
+  --primary-subtle: var(--color-indigo-50);
+  --primary-subtle-foreground: var(--color-indigo-800);
+
+  --accent: var(--color-fuchsia-700);
+  --accent-hover: var(--color-fuchsia-800);
+  --accent-active: var(--color-fuchsia-900);
+  --accent-foreground: var(--color-white);
+  --accent-subtle: var(--color-fuchsia-50);
+  --accent-subtle-foreground: var(--color-fuchsia-800);
+
+  --danger: var(--color-red-700);
+  --danger-hover: var(--color-red-800);
+  --danger-active: var(--color-red-900);
+  --danger-foreground: var(--color-white);
+  --danger-subtle: var(--color-red-50);
+  --danger-subtle-foreground: var(--color-red-800);
+
+  --success: var(--color-green-700);
+  --success-hover: var(--color-green-800);
+  --success-active: var(--color-green-900);
+  --success-foreground: var(--color-white);
+  --success-subtle: var(--color-green-50);
+  --success-subtle-foreground: var(--color-green-800);
+
+  --warning: var(--color-amber-400);
+  --warning-hover: var(--color-amber-300);
+  --warning-active: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-950);
+  --warning-subtle: var(--color-amber-50);
+  --warning-subtle-foreground: var(--color-amber-800);
+
+  --info: var(--color-sky-700);
+  --info-hover: var(--color-sky-800);
+  --info-active: var(--color-sky-900);
+  --info-foreground: var(--color-white);
+  --info-subtle: var(--color-sky-50);
+  --info-subtle-foreground: var(--color-sky-800);
+}
+
+.dark {
+  --background: var(--color-slate-950);
+  --foreground: var(--color-slate-100);
+  --surface: var(--color-slate-900);
+  --surface-hover: var(--color-slate-800);
+  --surface-active: var(--color-slate-700);
+  --overlay: var(--color-slate-900);
+  --scrim: --alpha(var(--color-black) / 70%);
+  --muted-foreground: var(--color-slate-400);
+  --border: var(--color-slate-800);
+  --input: var(--color-slate-500);
+  --ring: var(--color-indigo-400);
+
+  --primary: var(--color-indigo-400);
+  --primary-hover: var(--color-indigo-300);
+  --primary-active: var(--color-indigo-200);
+  --primary-foreground: var(--color-slate-950);
+  --primary-subtle: var(--color-indigo-950);
+  --primary-subtle-foreground: var(--color-indigo-200);
+
+  --accent: var(--color-fuchsia-400);
+  --accent-hover: var(--color-fuchsia-300);
+  --accent-active: var(--color-fuchsia-200);
+  --accent-foreground: var(--color-slate-950);
+  --accent-subtle: var(--color-fuchsia-950);
+  --accent-subtle-foreground: var(--color-fuchsia-200);
+
+  --danger: var(--color-red-400);
+  --danger-hover: var(--color-red-300);
+  --danger-active: var(--color-red-200);
+  --danger-foreground: var(--color-slate-950);
+  --danger-subtle: var(--color-red-950);
+  --danger-subtle-foreground: var(--color-red-200);
+
+  --success: var(--color-green-400);
+  --success-hover: var(--color-green-300);
+  --success-active: var(--color-green-200);
+  --success-foreground: var(--color-slate-950);
+  --success-subtle: var(--color-green-950);
+  --success-subtle-foreground: var(--color-green-200);
+
+  --warning: var(--color-amber-400);
+  --warning-hover: var(--color-amber-300);
+  --warning-active: var(--color-amber-200);
+  --warning-foreground: var(--color-amber-950);
+  --warning-subtle: var(--color-amber-950);
+  --warning-subtle-foreground: var(--color-amber-200);
+
+  --info: var(--color-sky-400);
+  --info-hover: var(--color-sky-300);
+  --info-active: var(--color-sky-200);
+  --info-foreground: var(--color-slate-950);
+  --info-subtle: var(--color-sky-950);
+  --info-subtle-foreground: var(--color-sky-200);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-overlay: var(--overlay);
+  --color-scrim: var(--scrim);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-subtle-foreground: var(--primary-subtle-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-subtle-foreground: var(--accent-subtle-foreground);
+
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-active: var(--danger-active);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-subtle-foreground: var(--danger-subtle-foreground);
+
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-active: var(--success-active);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-active: var(--warning-active);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+
+  --color-info: var(--info);
+  --color-info-hover: var(--info-hover);
+  --color-info-active: var(--info-active);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+}
+
+@theme {
+  --font-primary: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: var(--font-plus-jakarta-sans), var(--font-primary);
+  --font-sans: var(--font-primary);
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-control: var(--radius-lg);
+  --radius-card: var(--radius-xl);
+
+  --text-display: var(--text-5xl);
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-heading: var(--text-3xl);
+  --text-heading--line-height: 1.2;
+  --text-heading--font-weight: 700;
+
+  --text-title: var(--text-xl);
+  --text-title--line-height: 1.4;
+  --text-title--font-weight: 600;
+}
+
+@utility z-dropdown {
+  z-index: 100;
+}
+
+@utility z-modal {
+  z-index: 200;
+}
+
+@utility z-toast {
+  z-index: 300;
+}

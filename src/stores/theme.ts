@@ -1,39 +1,77 @@
-import { atom } from 'nanostores'
+/** All supported theme preferences. */
+export const THEMES = ['light', 'dark', 'system'] as const
 
-export type Theme = 'light' | 'dark'
+/** A user's theme preference. `system` follows the OS setting. */
+export type Theme = (typeof THEMES)[number]
 
-export const $theme = atom<Theme>('light')
+/** `localStorage` key that holds the preference. */
+export const STORAGE_KEY = 'theme'
 
-export function toggleTheme() {
-  const current = $theme.get()
-  const next = current === 'light'
-    ? 'dark'
-    : 'light'
-  $theme.set(next)
+/**
+ * Checks whether a value is a supported theme.
+ *
+ * @param value - Any value, e.g. from storage or a DOM attribute.
+ * @returns `true` if the value is a valid {@link Theme}.
+ */
+export function isTheme(value: unknown): value is Theme {
+  return THEMES.includes(value as Theme)
 }
 
-// Client-side initialization
-if (typeof window !== 'undefined') {
-  const initTheme = () => {
-    // 1. Check store first? No, reliable source is localStorage or DOM on init.
-    // Actually, default.astro already set the class. We just need to sync store to it.
-    const isDark = document.documentElement.classList.contains('dark')
-    $theme.set(isDark ? 'dark' : 'light')
+/**
+ * Reads the stored theme preference.
+ *
+ * @returns The stored theme, or `system` if it is missing, invalid,
+ * or storage is unavailable.
+ */
+export function getTheme(): Theme {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY)
+    if (isTheme(value))
+      return value
   }
+  catch {
+    // Storage can be blocked by browser privacy settings.
+  }
+  return 'system'
+}
 
-  initTheme()
+/**
+ * Applies a theme to the document and emits a `themechange` event.
+ * Does not persist the value.
+ *
+ * @param theme - Theme to apply. Defaults to the stored preference.
+ * @fires document#themechange
+ */
+export function applyTheme(theme: Theme = getTheme()): void {
+  const dark
+    = theme === 'dark'
+      || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
 
-  // Subscribe to store changes to update DOM
-  $theme.subscribe((theme) => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-      localStorage.setItem('color-theme', 'dark') // Sync with default.astro key
-    }
-    else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
-      localStorage.setItem('color-theme', 'light')
-    }
-  })
+  document.documentElement.classList.toggle('dark', dark)
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+  document.dispatchEvent(new CustomEvent<Theme>('themechange', { detail: theme }))
+}
+
+/**
+ * Persists a theme preference and applies it.
+ *
+ * @param theme - Theme selected by the user.
+ */
+export function setTheme(theme: Theme): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme)
+  }
+  catch {
+    // The theme still applies to the current page.
+  }
+  applyTheme(theme)
+}
+
+/**
+ * Switches between light and dark based on what is currently visible.
+ * This replaces a `system` preference with an explicit one.
+ */
+export function toggleTheme(): void {
+  const isDark = document.documentElement.classList.contains('dark')
+  setTheme(isDark ? 'light' : 'dark')
 }
