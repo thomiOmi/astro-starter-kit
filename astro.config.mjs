@@ -40,5 +40,17 @@ export default defineConfig({
       cssVariable: '--font-inter',
       weights: ['100 900'],
     },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Plus Jakarta Sans',
+      cssVariable: '--font-plus-jakarta-sans',
+      weights: ['200 800'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
+      weights: ['100 800'],
+    },
   ],
 })

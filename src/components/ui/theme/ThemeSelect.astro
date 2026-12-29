@@ -1,0 +1,31 @@
+---
+/**
+ * Select menu for choosing light, dark, or system theme.
+ *
+ * @component
+ * @example
+ * <ThemeSelect />
+ */
+interface Props {
+  /** Extra classes for the wrapping label. */
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<label class:list={['inline-block', className]}>
+  <span class="sr-only">Theme</span>
+  <select
+    data-theme-select
+    class="rounded-lg px-3 py-2 text-sm cursor-pointer bg-primary-subtle text-primary-subtle-foreground"
+  >
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
+
+<script>
+  import './theme-ui'
+</script>

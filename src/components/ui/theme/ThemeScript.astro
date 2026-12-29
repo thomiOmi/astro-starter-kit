@@ -1,0 +1,24 @@
+---
+/**
+ * Applies the stored theme before first paint to prevent a flash.
+ * Place once inside `<head>`.
+ *
+ * @component
+ * @example
+ * <ThemeScript />
+ */
+import { STORAGE_KEY } from '@/stores/theme'
+---
+
+<script is:inline define:vars={{ STORAGE_KEY }}>
+ let theme
+ try {
+   theme = localStorage.getItem(STORAGE_KEY)
+ }
+ catch {}
+ const dark
+   = theme === 'dark'
+     || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+ document.documentElement.classList.toggle('dark', dark)
+ document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+</script>

@@ -1,0 +1,31 @@
+---
+import ThemeSegmented from './ThemeSegmented.astro'
+import ThemeSelect from './ThemeSelect.astro'
+/**
+ * Entry point that renders the requested theme control variant.
+ *
+ * @component
+ * @example
+ * <ThemeSwitcher variant="segmented" />
+ */
+import ThemeToggle from './ThemeToggle.astro'
+
+/** Maps variant names to their components. */
+const variants = {
+  toggle: ThemeToggle,
+  select: ThemeSelect,
+  segmented: ThemeSegmented,
+}
+
+interface Props {
+  /** Control style. Defaults to `toggle`. */
+  variant?: keyof typeof variants
+  /** Extra classes forwarded to the chosen variant. */
+  class?: string
+}
+
+const { variant = 'toggle', class: className } = Astro.props
+const Component = variants[variant]
+---
+
+<Component class={className} />

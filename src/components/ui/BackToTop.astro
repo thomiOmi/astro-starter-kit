@@ -1,0 +1,154 @@
+---
+interface Props {
+  /** element that receives focus after click */
+  href?: string
+  /** show after scrolling this many pixels */
+  offset?: number
+  /** overrides offset */
+  offsetIn?: number
+  /** hide beyond this point */
+  offsetOut?: number
+  /** show after this element is passed */
+  targetIn?: string
+  /** hide when this element is reached */
+  targetOut?: string
+  /** scroll container selector, defaults to window */
+  element?: string
+  /** extra classes for the link */
+  class?: string
+}
+
+const {
+  href = '#top',
+  offset,
+  offsetIn,
+  offsetOut,
+  targetIn,
+  targetOut,
+  element,
+  class: className,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[className]}
+  data-back-to-top
+  data-offset={offset}
+  data-offset-in={offsetIn}
+  data-offset-out={offsetOut}
+  data-target-in={targetIn}
+  data-target-out={targetOut}
+  data-element={element}
+>
+  <slot>Back to top</slot>
+</a>
+
+<script>
+function initBackToTop(link: HTMLAnchorElement, signal: AbortSignal) {
+  const { element, offset, offsetIn, offsetOut, targetIn, targetOut }
+    = link.dataset
+  const container = element
+    ? document.querySelector<HTMLElement>(element)
+    : null
+  if (element && !container)
+    return
+
+  const scroller = container ?? window
+  const inTarget = targetIn
+    ? document.querySelector(targetIn)
+    : null
+  const outTarget = targetOut
+    ? document.querySelector(targetOut)
+    : null
+  const startIn = parseInt(offsetIn ?? '') || parseInt(offset ?? '') || 0
+  const startOut = parseInt(offsetOut ?? '') || 0
+  let frame = 0
+
+  const getScrollTop = () =>
+    container ? container.scrollTop : window.scrollY
+
+  // Target position relative to the scrollable area
+  const getOffset = (
+    target: Element | null,
+    start: number,
+    edge: 'top' | 'bottom',
+  ) => {
+    if (!target)
+      return start
+    const base = container
+      ? container.getBoundingClientRect().top
+      : 0
+    return (
+      target.getBoundingClientRect()[edge] - base + getScrollTop() + start
+    )
+  }
+
+  const update = () => {
+    frame = 0
+    const scrollTop = getScrollTop()
+    const min = getOffset(inTarget, startIn, 'bottom')
+    const max = getOffset(outTarget, startOut, 'top')
+    const height = container ? container.clientHeight : window.innerHeight
+    const isVisible
+      = scrollTop >= min && (max <= 0 || scrollTop + height < max)
+    link.toggleAttribute('data-visible', isVisible)
+  }
+
+  // Throttle updates to one per animation frame
+  const scheduleUpdate = () => {
+    if (!frame)
+      frame = requestAnimationFrame(update)
+  }
+
+  const moveFocus = () => {
+    const id = link.getAttribute('href')?.replace('#', '') ?? ''
+    const target = document.getElementById(id) ?? document.body
+    target.focus({ preventScroll: true })
+    if (document.activeElement !== target) {
+      target.setAttribute('tabindex', '-1')
+      target.focus({ preventScroll: true })
+    }
+  }
+
+  const handleClick = (event: Event) => {
+    event.preventDefault()
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    scroller.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    })
+    moveFocus()
+  }
+
+  scroller.addEventListener('scroll', scheduleUpdate, {
+    passive: true,
+    signal,
+  })
+  window.addEventListener('resize', scheduleUpdate, {
+    passive: true,
+    signal,
+  })
+  link.addEventListener('click', handleClick, { signal })
+
+  update()
+}
+
+let controller: AbortController | undefined
+
+function initAll() {
+  // Remove listeners from the previous page
+  controller?.abort()
+  controller = new AbortController()
+  const { signal } = controller
+
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-back-to-top]')
+    .forEach(link => initBackToTop(link, signal))
+}
+
+initAll() // First load, with or without ClientRouter
+document.addEventListener('astro:after-swap', initAll) // Fires only with ClientRouter
+</script>
